@@ -122,3 +122,70 @@
     </body>
     </html>
 
+
+
+
+        
+        let p=document.querySelector("p")
+        let getnum=()=>{
+            return new Promise((resolve,reject)=>{
+                let p;
+                setTimeout(()=>{
+                    console.log("keshav")
+                    p="9"
+                    resolve(p)
+                },1000)
+                
+                
+        
+            })
+        }
+        
+        let getnum2=()=>{
+            return new Promise((resolve,reject)=>{
+                setTimeout(()=>{
+                    console.log("keshav")
+                    resolve("10")
+                },2000)
+        
+            })
+        
+        }
+        
+        async function parent() {
+            let p=await getnum()
+            console.log(p)
+            let p2=await getnum2()
+            console.log(p2)
+            console.log("6")
+            console.log("7")
+            
+        }
+        
+        let div2=document.querySelector(".pop")
+        
+        
+        let changecolor=(color)=>{
+            return new Promise((resolve,reject)=>{
+        setTimeout(()=>{
+        div2.style.backgroundColor=color
+        resolve(color)
+        },2000)
+        
+            })
+        }
+        
+        async function col(){
+         await changecolor("red").then((sucess)=>{
+            console.log(sucess)
+            return changecolor("orange")
+        
+         })
+         .then((sucess)=>{
+            console.log(sucess)
+            return changecolor("green")
+         })
+        
+        }
+        
+        col()
