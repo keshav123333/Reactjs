@@ -62,3 +62,19 @@ function BookReader() {
 />
 ```
 ye hume yha bhej dega  link se bhej sakta hai aise 
+
+# useparams 
+
+```react
+function BookDetails() {
+
+  const { id } = useParams();
+
+````
+aise id behj sakta and aise tu usse use kar sakta 
+````react
+ <Route
+          path="/book/:id"
+          element={<BookDetails />}
+        />
+````
