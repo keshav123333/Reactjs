@@ -46,3 +46,19 @@ import { useParams } from "react-router-dom";
 function BookReader() {
 
     const { id } = useParams();
+```
+
+# React Link use 
+```react
+<Link to="/" className="back-button">
+  ← Back
+</Link>
+```
+
+```react
+<Route
+  path="/book/:id"
+  element={<BookDetails />}
+/>
+```
+ye hume yha bhej dega  link se bhej sakta hai aise 
