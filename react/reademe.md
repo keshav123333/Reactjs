@@ -78,3 +78,93 @@ aise id behj sakta and aise tu usse use kar sakta
           element={<BookDetails />}
         />
 ````
+
+# Maan le tujhe info bhejni ajeeb garib tarike se so ye bhi ek tarika 
+
+1 >protected api
+```javascript
+import { useNavigate } from "react-router-dom";
+
+function ProtectedAPI({ children, perPage }) {
+
+    const navigate = useNavigate();
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        navigate("/login");
+        return null;
+    }
+
+    return children({
+        token: token,
+        perPage: perPage
+    });
+}
+
+export default ProtectedAPI;
+```
+2 App.js
+````javascript
+<Router>
+    <Routes>
+
+        <Route path="/login" element={<Login />} />
+
+        <Route path="/" element={<Signup />} />
+
+        <Route
+            path="/dashboard"
+            element={
+                <ProtectedAPI perPage={10}>
+                    {({ token, perPage }) => (
+                        <Dashboard
+                            token={token}
+                            perPage={perPage}
+                        />
+                    )}
+                </ProtectedAPI>
+            }
+        />
+
+    </Routes>
+</Router>
+````
+now you can acess 
+````js
+function Dashboard({ token, perPage }) {
+
+    console.log(token);
+    console.log(perPage);
+
+    return (
+        <div>
+            <h1>Dashboard</h1>
+            <p>Per Page: {perPage}</p>
+        </div>
+    );
+}
+
+export default Dashboard;
+````
+### Imp correction 
+```js
+import { Navigate } from "react-router-dom";
+return <Navigate to="/login" replace />;
+///Navigate ki jagh ye use
+````
+
+### Aur itna jayda route na lena ho toh 
+```js
+<Route
+    path="/dashboard"
+    element={
+        <ProtectedAPI>
+            <Dashboard
+                token={localStorage.getItem("token")}
+                perPage={10}
+            />
+        </ProtectedAPI>
+    }
+/>
+```
