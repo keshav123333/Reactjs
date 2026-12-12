@@ -1,3 +1,4 @@
+You cAn use Window.open toh open pdf aur kuch in new tab 
 
 this is from \ route
 ```react
