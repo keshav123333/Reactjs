@@ -152,7 +152,19 @@ export default Dashboard;
 ```js
 import { Navigate } from "react-router-dom";
 return <Navigate to="/login" replace />;
+/// ye niche wale example m jaha apne aap authentication pura hone pe redirect vhaa aise 
+import { Navigate } from "react-router-dom";
+
+function ProtectedRoute({ isAuthenticated, children }) {
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
+}
 ///Navigate ki jagh ye use
+
+And baaki jagah useNavigate hi use 
 ````
 
 ### Aur itna jayda route na lena ho toh 
