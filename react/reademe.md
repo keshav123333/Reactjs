@@ -181,3 +181,60 @@ And baaki jagah useNavigate hi use
     }
 />
 ```
+
+
+# Use Context 
+Isko aise bhi use 
+
+```js
+import { createContext, useContext, useState } from 'react';
+
+// 1. Create the Context
+const ThemeContext = createContext(null);
+
+export default function App() {
+  const [theme, setTheme] = useState('light');
+
+  const toggleTheme = () => {
+    setTheme((prevTheme) => (prevTheme === 'light' ? 'dark' : 'light'));
+  };
+
+  // 2. Wrap child components in the Provider and pass the shared value
+  // Note: In React 19+, you can use <ThemeContext value={...}> directly
+  return (
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+      <Toolbar />
+    </ThemeContext.Provider>
+  );
+}
+
+// Intermediate component (doesn't need to receive or pass down any props)
+function Toolbar() {
+  return (
+    <div>
+      <h2>Toolbar</h2>
+      <ThemeButton />
+    </div>
+  );
+}
+
+// 3. Consume the Context in any deeply nested child component
+function ThemeButton() {
+  const { theme, toggleTheme } = useContext(ThemeContext);
+
+  return (
+    <button
+      onClick={toggleTheme}
+      style={{
+        background: theme === 'dark' ? '#333' : '#eee',
+        color: theme === 'dark' ? '#fff' : '#000',
+        padding: '10px 20px',
+      }}
+    >
+      Current Theme: {theme} (Click to toggle)
+    </button>
+  );
+}
+
+```
+
